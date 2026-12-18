@@ -5,6 +5,13 @@ import { visit } from 'unist-util-visit'
 import { h as _h, type Properties } from 'hastscript'
 import type { Paragraph as P } from 'mdast'
 
+declare module 'mdast' {
+  interface Data {
+    hName?: string | undefined
+    hProperties?: Properties | undefined
+  }
+}
+
 /** From Astro Starlight: Function that generates an mdast HTML tree ready for conversion to HTML by rehype. */
 function h(el: string, attrs: Properties = {}, children: any[] = []): P {
   const { properties, tagName } = _h(el, attrs)
