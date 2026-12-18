@@ -1,5 +1,5 @@
 {
-	"main": "dist/_worker.js/index.js",
+	"main": "@astrojs/cloudflare/entrypoints/server",
 	"name": "blog",
   "compatibility_date": "2025-12-09",
   "compatibility_flags": [
@@ -8,7 +8,7 @@
   ],
 	"assets": {
 		"binding": "ASSETS",
-		"directory": "./dist"
+		"directory": "./dist/client"
 	},
 	"observability": {
     "enabled": true

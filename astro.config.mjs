@@ -1,6 +1,7 @@
 // @ts-check
 
 import mdx from '@astrojs/mdx';
+import { unified } from '@astrojs/markdown-remark';
 import sitemap from '@astrojs/sitemap';
 import { defineConfig } from 'astro/config';
 
@@ -30,6 +31,7 @@ const languageAliases = {
 // https://astro.build/config
 export default defineConfig({
   output: 'static',
+  compressHTML: true,
   site: 'https://nova.gal',
   i18n: {
     defaultLocale: 'en',
@@ -39,20 +41,19 @@ export default defineConfig({
     }
   },
   markdown: {
-    remarkPlugins: [remarkDirective, remarkMath, remarkAdmonitions],
-    rehypePlugins: [rehypeKatex],
+    processor: unified({
+      remarkPlugins: [remarkDirective, remarkMath, remarkAdmonitions],
+      rehypePlugins: [rehypeKatex],
+    }),
   },
   integrations: [expressiveCode({
     shiki: {
       langAlias: languageAliases,
     },
-  }), mdx({
-    remarkPlugins: [remarkDirective, remarkMath, remarkAdmonitions],
-    rehypePlugins: [rehypeKatex],
-  }), sitemap(), react(), icon()],
+  }), mdx(), sitemap(), react(), icon()],
   adapter: cloudflare({
     imageService: 'cloudflare',
-    
+    prerenderEnvironment: 'node',
   }),
   build: {
     // Inline styles to avoid render-blocking CSS requests on simple pages

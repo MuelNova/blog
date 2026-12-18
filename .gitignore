@@ -2,6 +2,8 @@
 dist/
 # generated types
 .astro/
+# wrangler deploy redirect & local state
+.wrangler/
 
 # dependencies
 node_modules/
