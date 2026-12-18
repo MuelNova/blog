@@ -11,7 +11,6 @@ import expressiveCode from 'astro-expressive-code';
 import cloudflare from '@astrojs/cloudflare';
 
 import tailwindcss from '@tailwindcss/vite';
-import viteCompression from 'vite-plugin-compression';
 
 import icon from 'astro-icon';
 import remarkDirective from 'remark-directive';
@@ -62,9 +61,6 @@ export default defineConfig({
   vite: {
     plugins: [
       tailwindcss(),
-      // Precompress assets so CDNs/servers can serve brotli or gzip when available
-      viteCompression({ algorithm: 'brotliCompress' }),
-      viteCompression({ algorithm: 'gzip' }),
     ],
   },
 });

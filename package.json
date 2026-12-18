@@ -53,7 +53,6 @@
     "tailwindcss": "^4.3.5",
     "tsx": "^4.23.16",
     "typescript": "^6",
-    "vite-plugin-compression": "^0.5.1",
     "wrangler": "^4.175.0"
   }
 }
